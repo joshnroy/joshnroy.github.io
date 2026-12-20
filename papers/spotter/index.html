@@ -70,6 +70,15 @@
   td.best{font-weight:700}
   .note{font:400 13.5px/1.5 Inter,sans-serif;color:var(--muted)}
   .eq{overflow-x:auto;margin:10px 0 16px}
+  video{width:100%;height:auto;display:block;border-radius:6px;background:#000}
+  .vgrid{display:grid;gap:14px}
+  .vgrid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+  .vgrid.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .vcell{margin:0}
+  .vlabel{font:600 14.5px/1.4 Inter,sans-serif;margin:8px 0 2px}
+  .vlabel.ours{color:var(--accent-ink)}
+  .vnote{font:400 13.5px/1.5 Inter,sans-serif;color:var(--muted)}
+  .rowlabel{font:600 15px Inter,sans-serif;margin:18px 0 8px}
   footer{padding:36px 0 56px;border-top:1px solid var(--line);font:400 13.5px Inter,sans-serif;color:var(--muted);text-align:center}
   footer a{color:var(--muted)}
   @media (max-width:600px){body{font-size:16px}header{padding-top:40px}}
@@ -90,8 +99,11 @@
 </header>
 
 <figure>
-  <img src="assets/teaser.jpg" alt="A mobile robot practicing a toss into a bin, with two strategies for getting human help">
-  <figcaption><b>Practicing a toss with human help.</b> From the same starting state, the robot can ask a human once to move the bin within reach, then reset the cube itself and practice on its own (top). Or it can practice with the bin out of reach, which needs a human to fetch the cube after every toss (bottom). Spotter takes the first approach. Estimate, Extrapolate, Situate (EES), a prior method for planning practice given the same human-reset skill, takes the second.</figcaption>
+  <div class="vgrid two">
+    <div class="vcell"><video src="assets/video/teaser-move-bin.mp4" poster="assets/video/teaser-move-bin.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel ours">Ask once to move the bin, then practice alone</div><div class="vnote">The human moves the bin within reach. The robot then tosses and picks the cube back up itself. 2x speed.</div></div>
+    <div class="vcell"><video src="assets/video/teaser-human-returns.mp4" poster="assets/video/teaser-human-returns.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel">Ask for help after every toss</div><div class="vnote">With the bin out of reach, every toss needs the human to fetch the cube. Real time.</div></div>
+  </div>
+  <figcaption><b>Practicing a toss with human help, on a real TidyBot++.</b> From the same starting state, the robot can ask a human once to move the bin within reach and then practice on its own, or keep practicing with the bin out of reach and ask for help after every toss. Spotter chooses the first. Estimate, Extrapolate, Situate (EES), a prior method for planning practice given the same human-reset skill, chooses the second. Both clips are illustrative excerpts from real-robot practice.</figcaption>
 </figure>
 
 <section class="narrow">
@@ -145,8 +157,19 @@
     <div class="card"><h4>Sweeping</h4><p>Sweep dumplings from a drying rack onto a plate. Three can be swept directly with <code>sweep3</code>, or the robot can <code>gather</code> all five first and then <code>sweep5</code>. Resets work as in Pouring.</p></div>
   </div>
   <figure>
-    <img src="assets/pour-sweep.jpg" alt="Pouring and sweeping environments, each shown practicing, resetting alone, and resetting with human help">
-    <figcaption><b>Pouring and Sweeping.</b> In each environment the robot practices a skill (left), then resets either on its own, one dumpling at a time (middle), or with human help, all at once (right).</figcaption>
+    <div class="rowlabel">Pouring</div>
+    <div class="vgrid three">
+      <div class="vcell"><video src="assets/video/pour-practice.mp4" poster="assets/video/pour-practice.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel">Practice: pour</div><div class="vnote">15x speed</div></div>
+      <div class="vcell"><video src="assets/video/pour-robot-reset.mp4" poster="assets/video/pour-robot-reset.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel">Robot reset: one dumpling at a time</div><div class="vnote">21x speed</div></div>
+      <div class="vcell"><video src="assets/video/pour-human-reset.mp4" poster="assets/video/pour-human-reset.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel">Human reset: all at once</div><div class="vnote">Illustration</div></div>
+    </div>
+    <div class="rowlabel">Sweeping</div>
+    <div class="vgrid three">
+      <div class="vcell"><video src="assets/video/sweep-practice.mp4" poster="assets/video/sweep-practice.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel">Practice: sweep</div><div class="vnote">6x speed</div></div>
+      <div class="vcell"><video src="assets/video/sweep-robot-reset.mp4" poster="assets/video/sweep-robot-reset.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel">Robot reset: one dumpling at a time</div><div class="vnote">12x speed</div></div>
+      <div class="vcell"><video src="assets/video/sweep-human-reset.mp4" poster="assets/video/sweep-human-reset.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel">Human reset: all at once</div><div class="vnote">Illustration</div></div>
+    </div>
+    <figcaption><b>Pouring and Sweeping in simulation.</b> In each environment the robot practices a skill (left), then resets either on its own, one dumpling at a time (middle), or with human help, all at once (right). Practice and robot-reset clips are replayed from recorded practice runs; the human-reset clips are staged to show what the intervention does.</figcaption>
   </figure>
 </section>
 
@@ -188,6 +211,10 @@
     <h3>On a real robot</h3>
     <p>On real-world Tossing with TidyBot++, Spotter raises its success rate from 20% to 96% while asking for only 1.2 human resets on average. Most of the gain comes in the second half of practice, with almost no further help.</p>
   </div>
+  <figure class="narrow">
+    <video src="assets/video/real-practice-timelapse.mp4" poster="assets/video/real-practice-timelapse.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <figcaption><b>A full real-robot practice run</b> (one of the 5 seeds), sped up 56x, ending with the evaluation tasks.</figcaption>
+  </figure>
   <div class="tablewrap narrow">
     <table>
       <thead><tr><th>Fraction of practice</th><th>0.0</th><th>0.5</th><th>0.8</th><th>1.0</th></tr></thead>
