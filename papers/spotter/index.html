@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning Robot Practice with Human Help</title>
+<meta name="description" content="Spotter: a robot decides which skills to practice, when to ask a human for help, and when to stop practicing.">
+<meta property="og:title" content="Planning Robot Practice with Human Help">
+<meta property="og:description" content="Spotter plans robot practice together with requests for human help, reaching high task success with little human effort.">
+<meta property="og:image" content="https://joshnroy.github.io/papers/spotter/assets/teaser.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<style>
+  :root{
+    --ink:#1b1f24; --muted:#5b6470; --line:#e4e7eb; --bg:#ffffff; --soft:#f6f7f9;
+    --accent:#e07a1f; --accent-ink:#9a4a06; --ours:#fff3e6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  .narrow{max-width:760px;margin:0 auto}
+  header{padding:64px 0 24px;text-align:center}
+  h1{font:700 clamp(30px,4.6vw,46px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+  .method{font:600 15px Inter,sans-serif;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+  .authors{font:500 18px/1.6 Inter,sans-serif;margin:18px 0 4px}
+  .authors a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+  .authors a:hover{border-color:var(--ink)}
+  .affil{font:400 16px Inter,sans-serif;color:var(--muted)}
+  .venue{font:500 14px Inter,sans-serif;color:var(--muted);margin-top:6px}
+  .buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 4px}
+  .btn{font:600 14px Inter,sans-serif;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none}
+  .btn:hover{background:#000}
+  figure{margin:28px 0}
+  figure img{width:100%;height:auto;display:block;border-radius:6px}
+  figcaption{font:400 14.5px/1.55 Inter,sans-serif;color:var(--muted);margin-top:10px}
+  figcaption b{color:var(--ink)}
+  section{padding:30px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:0}
+  h2{font:700 26px/1.25 Inter,sans-serif;letter-spacing:-.01em;margin:0 0 14px}
+  h3{font:600 18px/1.3 Inter,sans-serif;margin:26px 0 8px}
+  p{margin:0 0 14px}
+  .abstract{font-size:17.5px}
+  .question{background:var(--soft);border-left:4px solid var(--accent);padding:16px 20px;border-radius:0 8px 8px 0;margin:22px 0}
+  .question p{margin:0 0 6px}.question p:last-child{margin:0}
+  .question .label{font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-ink)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0}
+  .card{background:var(--soft);border-radius:10px;padding:18px 20px}
+  .card h4{font:600 16px Inter,sans-serif;margin:0 0 6px}
+  .card p{font:400 15px/1.55 Inter,sans-serif;color:#333b45;margin:0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0}
+  .stat{border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-align:center}
+  .stat .num{font:700 30px Inter,sans-serif;letter-spacing:-.02em}
+  .stat .lbl{font:400 14px/1.45 Inter,sans-serif;color:var(--muted)}
+  .tablewrap{overflow-x:auto;margin:16px 0}
+  table{border-collapse:collapse;width:100%;font:400 14.5px Inter,sans-serif;white-space:nowrap}
+  th,td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font-weight:600;border-bottom:2px solid var(--ink)}
+  thead tr:first-child th{border-bottom:1px solid var(--line)}
+  tr.ours td{background:var(--ours)}
+  tr.ours td:first-child{font-weight:600}
+  td .se{color:var(--muted);font-size:12px;margin-left:2px}
+  td.best{font-weight:700}
+  .note{font:400 13.5px/1.5 Inter,sans-serif;color:var(--muted)}
+  .eq{overflow-x:auto;margin:10px 0 16px}
+  video{width:100%;height:auto;display:block;border-radius:6px;background:#000}
+  .vgrid{display:grid;gap:14px}
+  .vgrid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+  .vgrid.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .vcell{margin:0}
+  .vlabel{font:600 14.5px/1.4 Inter,sans-serif;margin:8px 0 2px}
+  .vlabel.ours{color:var(--accent-ink)}
+  .vnote{font:400 13.5px/1.5 Inter,sans-serif;color:var(--muted)}
+  .rowlabel{font:600 15px Inter,sans-serif;margin:18px 0 8px}
+  footer{padding:36px 0 56px;border-top:1px solid var(--line);font:400 13.5px Inter,sans-serif;color:var(--muted);text-align:center}
+  footer a{color:var(--muted)}
+  @media (max-width:600px){body{font-size:16px}header{padding-top:40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="method">Spotter</div>
+  <h1>Planning Robot Practice with Human Help</h1>
+  <div class="authors">
+    <a href="https://joshnroy.github.io/">Josh Roy</a>, &nbsp;
+    <span>Yixuan Huang</span>, &nbsp;
+    <a href="https://tomsilver.github.io/">Tom Silver</a>
+  </div>
+  <div class="affil">Princeton University</div>
+</header>
+
+<figure>
+  <div class="vgrid two">
+    <div class="vcell"><video src="assets/video/teaser-move-bin.mp4" poster="assets/video/teaser-move-bin.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel ours">Ask once to move the bin, then practice alone</div><div class="vnote">The human moves the bin within reach. The robot then tosses and picks the cube back up itself. 2x speed.</div></div>
+    <div class="vcell"><video src="assets/video/teaser-human-returns.mp4" poster="assets/video/teaser-human-returns.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel">Ask for help after every toss</div><div class="vnote">With the bin out of reach, every toss needs the human to fetch the cube. Real time.</div></div>
+  </div>
+  <figcaption><b>Practicing a toss with human help, on a real TidyBot++.</b> From the same starting state, the robot can ask a human once to move the bin within reach and then practice on its own, or keep practicing with the bin out of reach and ask for help after every toss. Spotter chooses the first. Estimate, Extrapolate, Situate (EES), a prior method for planning practice given the same human-reset skill, chooses the second. Both clips are illustrative excerpts from real-robot practice.</figcaption>
+</figure>
+
+<section class="narrow">
+  <h2>Abstract</h2>
+  <p class="abstract">Practicing a robot skill in the real world often involves setting up the environment and resetting it after each attempt. Some of these operations may be expensive or impossible for the robot to perform on its own. In this work, we consider how a robot should decide which skills to practice, when to ask for human help, and when to stop practicing. The objective is to trade off expected task success after practice against the costs incurred by both the robot and the human during practice. We formulate this problem as a partially observable Markov decision process (POMDP) in which the latent variables are the cost and competence of each skill, including skills executed by the human, and the rate at which each robot skill improves with practice. Our approach, Spotter, combines Bayesian filtering to estimate these quantities online with approximate planning in belief space. In experiments across three simulated environments, we find that Spotter achieves a better trade-off between task success and practice cost than four baselines and asks for less human help as the cost of that help increases. We also observe several desirable behaviors that emerge naturally from our approach in simulation and on a real robot, including asking the human to rearrange the environment to enable autonomous practice and recovering from perceptual failures and unsuccessful human interventions.</p>
+</section>
+
+<section class="narrow">
+  <h2>Why plan for human help?</h2>
+  <p>Robots can get better at a skill by practicing it, but most real-world practice is still run by people. Someone decides what to practice, sets up the scene, resets it after every attempt, and checks progress. Fully autonomous practice removes the person, but it can make some skills impossible to practice and others very slow. A cube tossed onto a carpet the robot can't drive on is out of reach for good. Putting dumplings back into a jug one at a time can cost more than the practice is worth.</p>
+  <p>A person who helps now and then can change how much the robot learns. But there are many ways to use that help, and the best request depends on how the robot's own skills will improve afterwards.</p>
+  <div class="question">
+    <p><span class="label">Research question</span></p>
+    <p>When should a robot ask for human help during skill practice, and what should it ask the human to do?</p>
+    <p><span class="label">Hypothesis</span></p>
+    <p>A robot can reach the same task success with less human help if it plans each request together with the practice attempts that follow it.</p>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2>Approach</h2>
+    <p>The robot is given a set of skills, the tasks it will later be asked to solve on its own, and access to a human during a practice period. The human doesn't demonstrate skills. Instead, the human can change the state of the environment, for example by fetching an object or moving a bin. The robot doesn't know in advance how costly or reliable its own skills or the human's interventions are, or how quickly its skills will improve, so it has to estimate all of this while it practices.</p>
+    <p>Spotter maximizes expected task success after practice minus the cost of practice to both robot and human:</p>
+    <div class="eq">$$\text{Obj} = \mathbb{E}\big[\text{success}(\tau;\,\Pi_{\text{after practice}})\big] \;-\; \lambda\,\mathbb{E}\big[C_{\text{robot}} + C_{\text{human}}\big]$$</div>
+  </div>
+  <figure>
+    <img src="assets/overview.jpg" alt="Spotter pipeline: belief over skills, planning over future beliefs, executing a skill, updating the belief">
+    <figcaption><b>How Spotter practices.</b> (1) Each decision starts from a belief over every skill, initialized from priors. (2) The robot plans over its current belief and hypothetical future beliefs. (3) It executes the chosen skill and observes the outcome and cost. (4) It updates its belief from what it observed, for use in the next decision.</figcaption>
+  </figure>
+  <div class="cards">
+    <div class="card"><h4>Human help as skills</h4><p>Each intervention the robot can request is modeled as one more skill, with its own initiation condition, success condition, competence and cost. One planner then decides what to practice, when to ask, and what to ask for.</p></div>
+    <div class="card"><h4>Predicting improvement</h4><p>Each robot skill has a latent learning rate that drives how its competence (probability of success) changes with practice. A histogram filter infers competence and learning rate together from observed successes and failures, and a second filter tracks each skill's cost.</p></div>
+    <div class="card"><h4>Planning in belief space</h4><p>The problem is a POMDP with mixed observability: the scene is observed, but competences, learning rates and costs are not. A determinized A* planner searches over sequences of skills and their outcomes, and the robot stops when stopping scores best.</p></div>
+  </div>
+  <div class="narrow">
+    <p>For a robot skill \(u\), competence and learning rate evolve with each execution \(j\) as</p>
+    <div class="eq">$$\kappa_{u,j+1} = \operatorname{clip}_{[0,1]}\!\big(\kappa_{u,j} + \eta_{u,j} + \epsilon_\kappa\big), \qquad \eta_{u,j+1} = \max\{0,\; \rho\,\eta_{u,j} + \epsilon_\eta\}$$</div>
+    <p>so the planner can weigh not only what a skill costs and whether it will succeed, but also how much practicing it will help and what the attempt will reveal about it.</p>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2>Environments</h2>
+    <p>We test Spotter in three simulated environments and on a real TidyBot++ mobile manipulator.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><h4>Tossing</h4><p>Toss a cube into a bin that sits on a carpet the robot can't drive on. The toss has two parameters, speed and release time. The robot can ask the human to move the cube or the bin, and it can empty the bin itself when the bin is within reach.</p></div>
+    <div class="card"><h4>Pouring</h4><p>Pour 1, 2 or 3 dumplings from a jug into a pan, controlling the tilt rate. To practice again, the robot can put the dumplings back one at a time with pick-and-place, or ask the human to return them all at once.</p></div>
+    <div class="card"><h4>Sweeping</h4><p>Sweep dumplings from a drying rack onto a plate. Three can be swept directly with <code>sweep3</code>, or the robot can <code>gather</code> all five first and then <code>sweep5</code>. Resets work as in Pouring.</p></div>
+  </div>
+  <figure>
+    <div class="rowlabel">Pouring</div>
+    <div class="vgrid three">
+      <div class="vcell"><video src="assets/video/pour-practice.mp4" poster="assets/video/pour-practice.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel">Practice: pour</div><div class="vnote">15x speed</div></div>
+      <div class="vcell"><video src="assets/video/pour-robot-reset.mp4" poster="assets/video/pour-robot-reset.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel">Robot reset: one dumpling at a time</div><div class="vnote">21x speed</div></div>
+      <div class="vcell"><video src="assets/video/pour-human-reset.mp4" poster="assets/video/pour-human-reset.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel">Human reset: all at once</div><div class="vnote">Illustration</div></div>
+    </div>
+    <div class="rowlabel">Sweeping</div>
+    <div class="vgrid three">
+      <div class="vcell"><video src="assets/video/sweep-practice.mp4" poster="assets/video/sweep-practice.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel">Practice: sweep</div><div class="vnote">6x speed</div></div>
+      <div class="vcell"><video src="assets/video/sweep-robot-reset.mp4" poster="assets/video/sweep-robot-reset.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel">Robot reset: one dumpling at a time</div><div class="vnote">12x speed</div></div>
+      <div class="vcell"><video src="assets/video/sweep-human-reset.mp4" poster="assets/video/sweep-human-reset.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="vlabel">Human reset: all at once</div><div class="vnote">Illustration</div></div>
+    </div>
+    <figcaption><b>Pouring and Sweeping in simulation.</b> In each environment the robot practices a skill (left), then resets either on its own, one dumpling at a time (middle), or with human help, all at once (right). Practice and robot-reset clips are replayed from recorded practice runs; the human-reset clips are staged to show what the intervention does.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2>Results</h2>
+    <h3>Better trade-off between success and cost</h3>
+    <p>We compare Spotter with two prior methods for planning practice, Estimate, Extrapolate, Situate (EES) and Deliberate Practice (DP), each given the same human reset skills, and with two ablations that always or never ask the human. Spotter matches or beats every method on task success while using the least human help of the methods that use any.</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th></th><th colspan="3">Tossing</th><th colspan="3">Pouring</th><th colspan="3">Sweeping</th></tr>
+        <tr><th>Method</th><th>Obj. ↑</th><th>Eval ↑</th><th>Human ↓</th><th>Obj. ↑</th><th>Eval ↑</th><th>Human ↓</th><th>Obj. ↑</th><th>Eval ↑</th><th>Human ↓</th></tr>
+      </thead>
+      <tbody>
+        <tr class="ours"><td>Spotter (ours)</td><td class="best">0.56<span class="se">±0.02</span></td><td>0.96<span class="se">±0.01</span></td><td>0.22<span class="se">±0.01</span></td><td class="best">0.59<span class="se">±0.02</span></td><td>0.94<span class="se">±0.02</span></td><td>0.05<span class="se">±0.00</span></td><td class="best">0.70<span class="se">±0.01</span></td><td>0.97<span class="se">±0.01</span></td><td>0.09<span class="se">±0.00</span></td></tr>
+        <tr><td>Always-ask-human</td><td>−5.10<span class="se">±0.02</span></td><td>0.96<span class="se">±0.02</span></td><td>5.88<span class="se">±0.02</span></td><td>−2.12<span class="se">±0.08</span></td><td>0.94<span class="se">±0.02</span></td><td>2.76<span class="se">±0.07</span></td><td>0.34<span class="se">±0.01</span></td><td>0.97<span class="se">±0.01</span></td><td>0.62<span class="se">±0.00</span></td></tr>
+        <tr><td>Never-ask-human</td><td>0.17<span class="se">±0.01</span></td><td>0.17<span class="se">±0.01</span></td><td>0.00<span class="se">±0.00</span></td><td>0.48<span class="se">±0.07</span></td><td>0.77<span class="se">±0.07</span></td><td>0.00<span class="se">±0.00</span></td><td>0.60<span class="se">±0.02</span></td><td>0.97<span class="se">±0.01</span></td><td>0.00<span class="se">±0.00</span></td></tr>
+        <tr><td>EES + human resets</td><td>−0.83<span class="se">±0.09</span></td><td>0.94<span class="se">±0.02</span></td><td>1.59<span class="se">±0.08</span></td><td>−0.37<span class="se">±0.03</span></td><td>0.93<span class="se">±0.02</span></td><td>1.00<span class="se">±0.01</span></td><td>0.33<span class="se">±0.05</span></td><td>0.84<span class="se">±0.03</span></td><td>0.11<span class="se">±0.05</span></td></tr>
+        <tr><td>DP + human resets</td><td>−1.67<span class="se">±0.03</span></td><td>0.96<span class="se">±0.02</span></td><td>2.46<span class="se">±0.02</span></td><td>−0.34<span class="se">±0.05</span></td><td>0.85<span class="se">±0.05</span></td><td>1.06<span class="se">±0.00</span></td><td>0.53<span class="se">±0.09</span></td><td>0.88<span class="se">±0.09</span></td><td>0.35<span class="se">±0.00</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="narrow">
+    <p class="note">Obj. is the objective above; Eval is the fraction of held-out tasks solved after practice; Human is the cumulative human cost during practice, in objective units (λ × cost). Means and standard errors over 10 seeds, averaged over a high and a low human cost in each environment.</p>
+    <p>Against Never-ask-human, human help pays off in three different ways. In Tossing it is essential: without it the robot gets stuck in a state it can't recover from, and its success stalls at 17%. In Pouring the robot can practice alone but solves fewer tasks (77% vs 94%). In Sweeping both solve 97% of tasks, yet Spotter's total practice cost is lower, even counting the human's share. Giving a robot access to help isn't enough on its own, though: Always-ask-human succeeds but at a very high cost, and EES and DP with human resets don't reach Spotter's objective.</p>
+
+    <h3>Less help as help gets more expensive</h3>
+    <p>Spotter isn't told what a human reset costs; it estimates that online. As the cost rises, it asks less, while the baselines' requests stay the same.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num">62.4 → 11.7</div><div class="lbl">human resets in Tossing as reset cost rises from 5 to 100</div></div>
+    <div class="stat"><div class="num">41.4 → 1.0</div><div class="lbl">human resets in Pouring as reset cost rises from 5 to 100</div></div>
+    <div class="stat"><div class="num">9.9 → 1.0</div><div class="lbl">human resets in Sweeping as reset cost rises from 0.05 to 0.2</div></div>
+  </div>
+
+  <div class="narrow">
+    <h3>On a real robot</h3>
+    <p>On real-world Tossing with TidyBot++, Spotter raises its success rate from 20% to 96% while asking for only 1.2 human resets on average. Most of the gain comes in the second half of practice, with almost no further help.</p>
+  </div>
+  <figure class="narrow">
+    <video src="assets/video/real-practice-timelapse.mp4" poster="assets/video/real-practice-timelapse.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <figcaption><b>A full real-robot practice run</b> (one of the 5 seeds), sped up 56x, ending with the evaluation tasks.</figcaption>
+  </figure>
+  <div class="tablewrap narrow">
+    <table>
+      <thead><tr><th>Fraction of practice</th><th>0.0</th><th>0.5</th><th>0.8</th><th>1.0</th></tr></thead>
+      <tbody>
+        <tr><td>Tasks solved ↑</td><td>0.20<span class="se">±0.05</span></td><td>0.38<span class="se">±0.23</span></td><td>0.76<span class="se">±0.19</span></td><td>0.96<span class="se">±0.02</span></td></tr>
+        <tr><td>Human resets so far ↓</td><td>0.0<span class="se">±0.0</span></td><td>1.0<span class="se">±0.0</span></td><td>1.2<span class="se">±0.2</span></td><td>1.2<span class="se">±0.2</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Means and standard errors over 5 seeds, 10 evaluation tasks each.</p>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2>Behaviors that emerge</h2>
+    <p>None of these strategies is written into Spotter. They fall out of planning practice and help together.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><h4>Rearranging the scene to practice</h4><p>In Tossing, Spotter asks the human to move the bin within reach, while EES keeps asking the human to fetch the cube. Moving the bin doesn't improve the toss itself; its value comes from all the cheaper practice it makes possible.</p></div>
+    <div class="card"><h4>Adapting to the human</h4><p>If the human fails to move the bin, or takes longer than expected, the robot switches to resetting on its own by dumping the cube out of the bin.</p></div>
+    <div class="card"><h4>Help with perception failures</h4><p>When the real robot can't find the cube, it asks for help. The human puts the cube somewhere the robot can see it, and practice resumes.</p></div>
+    <div class="card"><h4>Recovering without knowing why</h4><p>When a cube looks pickable but the pick keeps failing, the robot's estimate of that skill's competence drops until it prefers another option, such as a human reset.</p></div>
+  </div>
+</section>
+
+</div>
+<footer>
+  <div class="wrap">Planning Robot Practice with Human Help · Princeton University</div>
+</footer>
+</body>
+</html>
