@@ -24,10 +24,19 @@ select{background:#f5edfb;color:#241d2e}
 .points{background:#e9dcef}
 footer a{color:#59367e}
 @media(max-width:390px){header{grid-template-columns:1fr minmax(68px,27%)} header h1{font-size:clamp(1.78rem,8vw,2.1rem)}}
-</style></head>
-<body><main><header><div><div class="eyebrow">🦐 &nbsp; PRPL · Daily dive</div><h1>Krillion<br>Leaderboard</h1><p>Three players. One daily puzzle. Higher scores win.</p></div><div class="dive"><i class="bubble" aria-hidden="true"></i><i class="bubble" aria-hidden="true"></i><img src="https://prpl-group.com/assets/images/prpl-robot.png" width="602" height="435" referrerpolicy="no-referrer" alt="PRPL robot mascot"><span class="tiny-fish" aria-hidden="true">🦐</span></div></header>
+
+:root{--fire:#a74a08;--glass:#06736e;--mantis:#6b4595}
+main{padding-top:clamp(18px,4vw,38px)} header.mast{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:0 0 16px;border-radius:0;border-bottom:1px solid var(--edge);box-shadow:none;background:none;color:var(--foam)} header.mast h1{font-size:clamp(1.5rem,5vw,2.4rem);margin:2px 0 3px;letter-spacing:-.04em} header.mast .eyebrow{color:var(--mantis)} header.mast p{margin:0;color:var(--muted);font-size:.9rem} .badge{border:1px solid var(--edge);border-radius:99px;background:#fbf9f5;padding:4px 10px;color:var(--mantis);font-weight:730;font-size:.75rem;white-space:nowrap}.trends{margin-bottom:16px}.chart-note{font-size:.83rem;margin:.4rem 0}.chart{display:block;width:100%;height:auto;overflow:visible}.chart text{fill:var(--muted);font:13px system-ui}.chart .axis-title{font-weight:750}.chart .grid{stroke:var(--edge);stroke-width:1}.chart .selected{stroke:var(--mantis);stroke-opacity:.5;stroke-dasharray:4 4}.chart .track{stroke:var(--series);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1s ease-out both;animation-delay:var(--delay,0s)}.chart .gap{stroke:var(--series);opacity:.6;stroke-width:2;stroke-dasharray:4 5}.chart .point{stroke:var(--series);stroke-width:2;fill:#fbf9f5;animation:arrive .5s ease-out both;animation-delay:var(--delay,0s)}.chart .point.active{fill:var(--series)}.chart .hit{fill:transparent;cursor:pointer}.chart .hit:hover{fill:#6b45950b}.scrub{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem}.scrub input{flex:1;min-width:0;accent-color:var(--mantis)}.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}.crew-card{min-width:0;border:1px solid var(--edge);background:#fffdf9;border-radius:10px;padding:6px;text-align:center;color:var(--series)}.crew-card pre{display:inline-block;text-align:left;margin:.1rem 0;font:700 clamp(.58rem,2vw,.8rem)/1.08 ui-monospace,monospace;animation:float 3.6s ease-in-out infinite;animation-delay:var(--delay,0s)}.crew-card strong,.crew-card output{display:block;font-size:clamp(.74rem,2.6vw,.9rem)}.crew-card output{color:var(--foam);font-variant-numeric:tabular-nums}.firefly{--series:var(--fire)}.glass{--series:var(--glass)}.mantis{--series:var(--mantis)}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes arrive{from{opacity:0}to{opacity:1}}@keyframes float{50%{transform:translateY(-2px)}}@media(prefers-reduced-motion:reduce){.chart .track,.chart .point,.crew-card pre{animation:none}}@media(max-width:420px){.badge{display:none}.chart text{font-size:15px}}
+.mini-mascot{width:50px;height:auto;flex:none}</style></head>
+<body><main><header class="mast"><div><div class="eyebrow">PRPL · Daily dive</div><h1>Krillion Leaderboard</h1><p>Daily puzzle results and player standings</p></div><img class="mini-mascot" src="https://prpl-group.com/assets/images/prpl-robot.png" width="602" height="435" referrerpolicy="no-referrer" alt="PRPL robot mascot"></header>
 <p id="status" role="status">Loading scores…</p>
-<div id="results" hidden><div class="panels">
+<div id="results" hidden><section class="trends" aria-labelledby="trend-title"><div class="line"><h2 id="trend-title">Score trends</h2><span class="badge">Latest 21 days</span></div><p class="chart-note">Compare completed puzzle days. A dashed line crosses an unpublished day.</p><svg class="chart" id="chart" viewBox="0 0 520 252" role="img" aria-labelledby="chart-title"></svg><label class="scrub" for="day"><span>Inspect day</span><input id="day" type="range" min="0" step="1"><span id="day-label"></span></label><div class="crew" aria-live="polite"><div class="crew-card firefly" style="--delay:0s"><pre aria-hidden="true"> .  *  . 
+  \_o_/  
+ --(*)-- </pre><strong>Firefly</strong><output id="trend-firefly"></output></div><div class="crew-card glass" style="--delay:.16s"><pre aria-hidden="true">    .-.  
+ ~ (o o) 
+    \_/  </pre><strong>Glass</strong><output id="trend-glass"></output></div><div class="crew-card mantis" style="--delay:.32s"><pre aria-hidden="true"> \  ^  / 
+  (o o)  
+ _/|_|\_ </pre><strong>Mantis</strong><output id="trend-mantis"></output></div></div></section><div class="panels">
 <section aria-labelledby="round-title"><div class="line"><h2 id="round-title">Puzzle scores</h2><select id="round" aria-label="Puzzle number"></select></div><ol id="scores" aria-live="polite"></ol></section>
 <section aria-labelledby="overall-title"><h2 id="overall-title">Overall standings</h2><p id="overall-by">Average points per completed puzzle</p><ol id="overall"></ol></section></div>
 <section class="history" aria-labelledby="history-title"><h2 id="history-title">Puzzle history</h2><div class="scroller"><table><thead id="history-head"></thead><tbody id="history-body"></tbody></table></div></section></div>
@@ -55,6 +64,68 @@ function drawRanks(target,rows){
     put(track,"span").style.width=(100*x.value/max)+"%";put(li,"span",format(x.value),"score");
   });
 }
+
+// Puzzle #167 was the daily dive on Dec 29, 2026. Use puzzle days, not Slack timestamps.
+const calendarDay=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
+const formatDay=n=>calendarDay.format(new Date(Date.UTC(2026,11,29)+(n-167)*86400000));
+function chartNode(parent,tag,attributes={},label){
+  const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  Object.entries(attributes).forEach(([k,v])=>el.setAttribute(k,String(v)));
+  if(label!==undefined)el.textContent=label;
+  parent.append(el);return el;
+}
+function drawTrends(rounds){
+  const recent=rounds.filter(r=>r.number>=rounds[0].number-20).reverse();
+  const svg=$("chart"), slider=$("day");
+  const left=54,right=501,top=14,bottom=199;
+  const first=recent[0].number,last=recent.at(-1).number;
+  const max=Math.max(1,...recent.flatMap(r=>labels.map(n=>r.scores[n])));
+  const magnitude=10**Math.floor(Math.log10(max/4));
+  const step=[1,2,2.5,5,10].map(x=>x*magnitude).find(x=>x>=max/4);
+  const height=4*step;
+  const x=n=>first===last?(left+right)/2:left+(right-left)*(n-first)/(last-first);
+  const y=n=>bottom-(bottom-top)*n/height;
+  chartNode(svg,"title",{id:"chart-title"},"Krillion score by puzzle day. Use Inspect day for exact values.");
+  for(let i=0;i<=4;i++){
+    const value=i*step,lineY=y(value);
+    chartNode(svg,"line",{class:"grid",x1:left,x2:right,y1:lineY,y2:lineY});
+    chartNode(svg,"text",{x:left-7,y:lineY+4,"text-anchor":"end"},format(value));
+  }
+  chartNode(svg,"text",{class:"axis-title",x:14,y:(top+bottom)/2,transform:"rotate(-90 14 "+(top+bottom)/2+")","text-anchor":"middle"},"Score");
+  const ticks=Array.from({length:Math.min(5,last-first+1)},(_,i)=>first+Math.round(i*(last-first)/Math.max(1,Math.min(4,last-first))));
+  for(const n of ticks)chartNode(svg,"text",{x:x(n),y:222,"text-anchor":"middle"},formatDay(n));
+  chartNode(svg,"text",{class:"axis-title",x:(left+right)/2,y:245,"text-anchor":"middle"},"Day");
+  const guide=chartNode(svg,"line",{class:"selected",y1:top,y2:bottom});
+  const points=recent.map(()=>[]);
+  labels.forEach((name,k)=>{
+    const group=chartNode(svg,"g",{class:name.toLowerCase(),style:"--delay:"+(k*.16)+"s"});
+    recent.forEach((r,i)=>{
+      const cx=x(r.number),cy=y(r.scores[name]);
+      if(i){
+        const prev=recent[i-1];
+        chartNode(group,"line",{class:r.number-prev.number===1?"track":"gap",pathLength:1,x1:x(prev.number),y1:y(prev.scores[name]),x2:cx,y2:cy});
+      }
+      const p=chartNode(group,"circle",{class:"point",cx,cy,r:4});points[i].push(p);
+    });
+  });
+  function select(i){
+    const r=recent[i];
+    slider.value=String(i);
+    slider.setAttribute("aria-valuetext",formatDay(r.number)+", puzzle "+r.number);
+    $("day-label").textContent=formatDay(r.number)+" · #"+r.number;
+    guide.setAttribute("x1",x(r.number));guide.setAttribute("x2",x(r.number));
+    points.forEach((ps,j)=>ps.forEach(p=>{p.setAttribute("class",j===i?"point active":"point");p.setAttribute("r",j===i?6:4);}));
+    labels.forEach(name=>{$("trend-"+name.toLowerCase()).textContent=format(r.scores[name]);});
+  }
+  recent.forEach((r,i)=>{
+    const column=chartNode(svg,"rect",{class:"hit",x:x(r.number)-11,y:top,width:22,height:bottom-top,"aria-hidden":"true"});
+    column.addEventListener("click",()=>select(i));
+  });
+  slider.max=String(recent.length-1);slider.disabled=recent.length===1;
+  slider.addEventListener("input",()=>select(Number(slider.value)));
+  select(recent.length-1);
+}
+
 function render(data){
   const rounds=readRounds(data);
   if(!rounds.length){$("status").textContent="No completed puzzles yet.";return;}
@@ -72,6 +143,7 @@ function render(data){
     const best=Math.max(...labels.map(name=>r.scores[name]));
     for(const name of labels)put(row,"td",format(r.scores[name]),r.scores[name]===best?"winner":undefined);
   }
+  drawTrends(rounds);
   $("results").hidden=false;
 }
 fetch("./scores.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json();}).then(render).catch(()=>{
