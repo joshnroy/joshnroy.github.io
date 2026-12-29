@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><title>PRPL Krillion Leaderboard</title>
+<style>
+:root{--sea:#081b22;--panel:#102c33;--edge:#315159;--foam:#edfaf7;--muted:#a8c6c5;--coral:#ffb396;--gold:#f7d887}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 90% 0%,#153c43,transparent 48%),var(--sea);color:var(--foam);font:16px/1.5 system-ui,-apple-system,sans-serif} main{max-width:1000px;margin:auto;padding:clamp(19px,5vw,68px)} header{padding:10px 0 30px} .eyebrow{color:var(--coral);letter-spacing:.16em;font-size:.77rem;text-transform:uppercase;font-weight:800} h1{font-size:clamp(2.45rem,8vw,4.8rem);line-height:1.02;letter-spacing:-.065em;margin:9px 0 12px} h2{font-size:1.25rem;letter-spacing:-.025em;margin:0} p{margin:.6em 0;color:var(--muted)} .panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px} section{border:1px solid var(--edge);background:var(--panel);border-radius:18px;padding:clamp(14px,3vw,25px);min-width:0} .line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap} select{font:inherit;color:var(--foam);background:var(--sea);border:1px solid var(--edge);border-radius:8px;padding:6px 10px} select:focus-visible{outline:2px solid var(--gold);outline-offset:3px} ol{padding:0;list-style:none;margin:.75rem 0 0} li{display:grid;grid-template-columns:2rem 1fr auto;align-items:center;gap:8px;border-top:1px solid var(--edge);padding:11px 0} .rank{color:var(--muted)} li:first-child .rank,.winner{color:var(--gold)} .score{font-variant-numeric:tabular-nums;font-weight:780} .points{height:4px;margin-top:5px;background:var(--edge);border-radius:4px;overflow:hidden} .points span{height:100%;display:block;background:var(--coral)} .history{margin-top:16px} table{margin-top:9px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums} th,td{text-align:right;border-bottom:1px solid var(--edge);padding:7px 5px;white-space:nowrap} th:first-child,td:first-child{text-align:left} th{font-size:.82rem;color:var(--muted)} th:last-child,td:last-child{text-align:right} .scroller{overflow-x:auto} footer{font-size:.82rem;margin-top:18px;color:var(--muted)} .error{padding:12px;border:1px solid var(--coral);border-radius:10px}
+@media(max-width:620px){.panels{grid-template-columns:1fr} header{padding-bottom:20px}}
+
+/* PRPL paper, ink, and violet meet a Krillion night dive. */
+:root{--sea:#241d2e;--panel:#fbf9f5;--edge:#dcd2e6;--foam:#241d2e;--muted:#65586f;--coral:#6b4595;--gold:#a04e00}
+body{background:#f5edfb;border-top:6px solid #6b4595}
+header{isolation:isolate;position:relative;display:grid;grid-template-columns:1fr minmax(100px,34%);align-items:center;overflow:hidden;gap:9px;border-radius:22px;padding:clamp(17px,5vw,45px);color:#fbf9f5;background:radial-gradient(ellipse at 91% 12%,#6b4595 0,transparent 55%),linear-gradient(130deg,#241d2e,#242c4d);box-shadow:0 7px 24px #241d2e21}
+header h1{font-family:Georgia,serif;font-weight:700;letter-spacing:-.06em}
+header .eyebrow{color:#f7d887}
+header p{color:#e6ddee}
+.dive{position:relative;display:grid;place-items:center;min-width:0}
+.dive::before,.dive::after{content:"";z-index:-1;position:absolute;border:1px solid #dccdfb60;border-radius:50%;width:116%;aspect-ratio:1;transform:rotate(20deg) scaleY(.8)}
+.dive::after{width:95%;border-style:dashed;transform:rotate(-20deg) scaleY(.8)}
+.dive img{width:100%;height:auto;filter:drop-shadow(0 8px 8px #10091c9c)}
+.tiny-fish{position:absolute;font-size:clamp(.75rem,3vw,1.4rem);right:0;bottom:0}
+.bubble{position:absolute;width:.65rem;height:.65rem;border:1px solid #e3d3fa;border-radius:50%;right:3%;top:0}
+.bubble + .bubble{width:.9rem;height:.9rem;top:-13%;right:14%}
+#status{margin:1rem 0;font-weight:650}
+select{background:#f5edfb;color:#241d2e}
+.points{background:#e9dcef}
+footer a{color:#59367e}
+@media(max-width:390px){header{grid-template-columns:1fr minmax(68px,27%)} header h1{font-size:clamp(1.78rem,8vw,2.1rem)}}
+</style></head>
+<body><main><header><div><div class="eyebrow">🦐 &nbsp; PRPL · Daily dive</div><h1>Krillion<br>Leaderboard</h1><p>Three players. One daily puzzle. Higher scores win.</p></div><div class="dive"><i class="bubble" aria-hidden="true"></i><i class="bubble" aria-hidden="true"></i><img src="https://prpl-group.com/assets/images/prpl-robot.png" width="602" height="435" referrerpolicy="no-referrer" alt="PRPL robot mascot"><span class="tiny-fish" aria-hidden="true">🦐</span></div></header>
+<p id="status" role="status">Loading scores…</p>
+<div id="results" hidden><div class="panels">
+<section aria-labelledby="round-title"><div class="line"><h2 id="round-title">Puzzle scores</h2><select id="round" aria-label="Puzzle number"></select></div><ol id="scores" aria-live="polite"></ol></section>
+<section aria-labelledby="overall-title"><h2 id="overall-title">Overall standings</h2><p id="overall-by">Average points per completed puzzle</p><ol id="overall"></ol></section></div>
+<section class="history" aria-labelledby="history-title"><h2 id="history-title">Puzzle history</h2><div class="scroller"><table><thead id="history-head"></thead><tbody id="history-body"></tbody></table></div></section></div>
+<footer>Scores are refreshed once a day. A puzzle appears only after all three regular players have posted. Players are listed by alias. <a href="https://prpl-group.com/" rel="noreferrer">PRPL mascot</a>.</footer>
+<noscript><p>Enable JavaScript to view the leaderboard.</p></noscript></main>
+<script>
+"use strict";
+const labels=["Firefly","Glass","Mantis"];
+const $=id=>document.getElementById(id);
+const format=n=>new Intl.NumberFormat("en-US",{maximumFractionDigits:1}).format(n);
+function sorted(scores) {
+  return labels.map(name=>({name,value:scores[name]})).sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name));
+}
+function readRounds(data) {
+  if(data.version!==1||!Array.isArray(data.rounds)) throw Error("Invalid score data");
+  return [...data.rounds].filter(r=>Number.isSafeInteger(r.number)&&r.number>0&&r.scores&&
+    labels.every(k=>Number.isSafeInteger(r.scores[k])&&r.scores[k]>=0)).sort((a,b)=>b.number-a.number);
+}
+function put(el,tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;el.append(n);return n;}
+function drawRanks(target,rows){
+  target.replaceChildren();const max=rows[0].value||1;
+  rows.forEach((x,i)=>{const rank=i&&x.value===rows[i-1].value?rows.findIndex(y=>y.value===x.value)+1:i+1;
+    const li=put(target,"li");put(li,"span","#"+rank,"rank");const player=put(li,"div",x.name);
+    const track=put(player,"div",undefined,"points");track.setAttribute("aria-hidden","true");
+    put(track,"span").style.width=(100*x.value/max)+"%";put(li,"span",format(x.value),"score");
+  });
+}
+function render(data){
+  const rounds=readRounds(data);
+  if(!rounds.length){$("status").textContent="No completed puzzles yet.";return;}
+  $("status").textContent="Latest completed puzzle: #"+rounds[0].number;
+  const select=$("round");const index=new Map(rounds.map(r=>[String(r.number),r]));
+  for(const r of rounds){const option=put(select,"option","#"+r.number);option.value=String(r.number);}
+  const draw=()=>drawRanks($("scores"),sorted(index.get(select.value).scores));
+  select.addEventListener("change",draw);draw();
+  const averages=Object.fromEntries(labels.map(name=>[name,rounds.reduce((n,r)=>n+r.scores[name],0)/rounds.length]));
+  drawRanks($("overall"),sorted(averages));
+  $("overall-by").textContent="Average points across "+rounds.length+" completed puzzles";
+  const head=put($("history-head"),"tr");
+  for(const l of ["Puzzle",...labels])put(head,"th",l).scope="col";
+  for(const r of rounds){const row=put($("history-body"),"tr");put(row,"th","#"+r.number).scope="row";
+    const best=Math.max(...labels.map(name=>r.scores[name]));
+    for(const name of labels)put(row,"td",format(r.scores[name]),r.scores[name]===best?"winner":undefined);
+  }
+  $("results").hidden=false;
+}
+fetch("./scores.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json();}).then(render).catch(()=>{
+  $("status").textContent="Scores couldn’t load. Refresh this page to try again.";$("status").className="error";
+});
+</script></body></html>
