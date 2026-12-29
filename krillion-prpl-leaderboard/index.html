@@ -26,40 +26,45 @@ footer a{color:#59367e}
 @media(max-width:390px){header{grid-template-columns:1fr minmax(68px,27%)} header h1{font-size:clamp(1.78rem,8vw,2.1rem)}}
 
 :root{--fire:#a74a08;--glass:#06736e;--mantis:#6b4595}
-main{padding-top:clamp(18px,4vw,38px)} header.mast{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:0 0 16px;border-radius:0;border-bottom:1px solid var(--edge);box-shadow:none;background:none;color:var(--foam)} header.mast h1{font-size:clamp(1.5rem,5vw,2.4rem);margin:2px 0 3px;letter-spacing:-.04em} header.mast .eyebrow{color:var(--mantis)} header.mast p{margin:0;color:var(--muted);font-size:.9rem} .badge{border:1px solid var(--edge);border-radius:99px;background:#fbf9f5;padding:4px 10px;color:var(--mantis);font-weight:730;font-size:.75rem;white-space:nowrap}.trends{margin-bottom:16px}.chart-note{font-size:.83rem;margin:.4rem 0}.chart{display:block;width:100%;height:auto;overflow:visible}.chart text{fill:var(--muted);font:13px system-ui}.chart .axis-title{font-weight:750}.chart .grid{stroke:var(--edge);stroke-width:1}.chart .selected{stroke:var(--mantis);stroke-opacity:.5;stroke-dasharray:4 4}.chart .track{stroke:var(--series);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1s ease-out both;animation-delay:var(--delay,0s)}.chart .gap{stroke:var(--series);opacity:.6;stroke-width:2;stroke-dasharray:4 5}.chart .point{stroke:var(--series);stroke-width:2;fill:#fbf9f5;animation:arrive .5s ease-out both;animation-delay:var(--delay,0s)}.chart .point.active{fill:var(--series)}.chart .hit{fill:transparent;cursor:pointer}.chart .hit:hover{fill:#6b45950b}.scrub{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem}.scrub input{flex:1;min-width:0;accent-color:var(--mantis)}.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}.crew-card{min-width:0;border:1px solid var(--edge);background:#fffdf9;border-radius:10px;padding:6px;text-align:center;color:var(--series)}.crew-card pre{display:inline-block;text-align:left;margin:.1rem 0;font:700 clamp(.58rem,2vw,.8rem)/1.08 ui-monospace,monospace;animation:float 3.6s ease-in-out infinite;animation-delay:var(--delay,0s)}.crew-card strong,.crew-card output{display:block;font-size:clamp(.74rem,2.6vw,.9rem)}.crew-card output{color:var(--foam);font-variant-numeric:tabular-nums}.firefly{--series:var(--fire)}.glass{--series:var(--glass)}.mantis{--series:var(--mantis)}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes arrive{from{opacity:0}to{opacity:1}}@keyframes float{50%{transform:translateY(-2px)}}@media(prefers-reduced-motion:reduce){.chart .track,.chart .point,.crew-card pre{animation:none}}@media(max-width:420px){.badge{display:none}.chart text{font-size:15px}}
+main{padding-top:clamp(18px,4vw,38px)} header.mast{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:0 0 16px;border-radius:0;border-bottom:1px solid var(--edge);box-shadow:none;background:none;color:var(--foam)} header.mast h1{font-size:clamp(1.5rem,5vw,2.4rem);margin:2px 0 3px;letter-spacing:-.04em} header.mast .eyebrow{color:var(--mantis)} header.mast p{margin:0;color:var(--muted);font-size:.9rem} .badge{border:1px solid var(--edge);border-radius:99px;background:#fbf9f5;padding:4px 10px;color:var(--mantis);font-weight:730;font-size:.75rem;white-space:nowrap}.trends{margin-bottom:16px}.chart-note{font-size:.83rem;margin:.4rem 0}.chart{display:block;width:100%;height:auto;overflow:visible}.chart text{fill:var(--muted);font:13px system-ui}.chart .axis-title{font-weight:750}.chart .grid{stroke:var(--edge);stroke-width:1}.chart .selected{stroke:var(--mantis);stroke-opacity:.5;stroke-dasharray:4 4}.chart .track{stroke:var(--series);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1s ease-out both;animation-delay:var(--delay,0s)}.chart .gap{stroke:var(--series);opacity:.6;stroke-width:2;stroke-dasharray:4 5}.chart .point{stroke:var(--series);stroke-width:2;fill:#fbf9f5;animation:arrive .5s ease-out both;animation-delay:var(--delay,0s)}.chart .point.active{fill:var(--series)}.chart .hit{fill:transparent;cursor:pointer}.chart .hit:hover{fill:#6b45950b}.scrub{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem}.scrub input{flex:1;min-width:0;accent-color:var(--mantis)}.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}.crew-card{min-width:0;border:1px solid var(--edge);background:#fffdf9;border-radius:10px;padding:6px;text-align:center;color:var(--series)}.crew-card pre{display:inline-block;text-align:left;margin:.1rem 0;font:700 clamp(.58rem,2vw,.8rem)/1.08 ui-monospace,monospace;animation:float 3.6s ease-in-out infinite;animation-delay:var(--delay,0s)}.crew-card strong,.crew-card output{display:block;font-size:clamp(.74rem,2.6vw,.9rem)}.crew-card output{color:var(--foam);font-variant-numeric:tabular-nums}.firefly{--series:var(--fire)}.glass{--series:var(--glass)}.mantis{--series:var(--mantis)}.lantern{--series:#3155a6}.sample-count{display:block;color:var(--muted);font-size:.75rem}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes arrive{from{opacity:0}to{opacity:1}}@keyframes float{50%{transform:translateY(-2px)}}@media(prefers-reduced-motion:reduce){.chart .track,.chart .point,.crew-card pre{animation:none}}@media(max-width:420px){.badge{display:none}.chart text{font-size:15px}}
 .mini-mascot{width:50px;height:auto;flex:none}</style></head>
 <body><main><header class="mast"><div><div class="eyebrow">PRPL · Daily dive</div><h1>Krillion Leaderboard</h1><p>Daily puzzle results and player standings</p></div><img class="mini-mascot" src="https://prpl-group.com/assets/images/prpl-robot.png" width="602" height="435" referrerpolicy="no-referrer" alt="PRPL robot mascot"></header>
 <p id="status" role="status">Loading scores…</p>
-<div id="results" hidden><section class="trends" aria-labelledby="trend-title"><div class="line"><h2 id="trend-title">Score trends</h2><span class="badge">Latest 21 days</span></div><p class="chart-note">Compare completed puzzle days. A dashed line crosses an unpublished day.</p><svg class="chart" id="chart" viewBox="0 0 520 252" role="img" aria-labelledby="chart-title"></svg><label class="scrub" for="day"><span>Inspect day</span><input id="day" type="range" min="0" step="1"><span id="day-label"></span></label><div class="crew" aria-live="polite"><div class="crew-card firefly" style="--delay:0s"><pre aria-hidden="true"> .  *  . 
+<div id="results" hidden><section class="trends" aria-labelledby="trend-title"><div class="line"><h2 id="trend-title">Score trends</h2><span class="badge">Latest 21 days</span></div><p class="chart-note">Compare completed puzzle days. Dashed lines cross days with no score.</p><svg class="chart" id="chart" viewBox="0 0 520 252" role="img" aria-labelledby="chart-title"></svg><label class="scrub" for="day"><span>Inspect day</span><input id="day" type="range" min="0" step="1"><span id="day-label"></span></label><div class="crew" aria-live="polite"><div class="crew-card firefly" style="--delay:0s"><pre aria-hidden="true"> .  *  . 
   \_o_/  
  --(*)-- </pre><strong>Firefly</strong><output id="trend-firefly"></output></div><div class="crew-card glass" style="--delay:.16s"><pre aria-hidden="true">    .-.  
  ~ (o o) 
     \_/  </pre><strong>Glass</strong><output id="trend-glass"></output></div><div class="crew-card mantis" style="--delay:.32s"><pre aria-hidden="true"> \  ^  / 
   (o o)  
- _/|_|\_ </pre><strong>Mantis</strong><output id="trend-mantis"></output></div></div></section><div class="panels">
+ _/|_|\_ </pre><strong>Mantis</strong><output id="trend-mantis"></output></div><div class="crew-card lantern" style="--delay:.48s"><pre aria-hidden="true">   _|_   
+  / * \  
+  \___/  </pre><strong>Lantern</strong><output id="trend-lantern"></output></div></div></section><div class="panels">
 <section aria-labelledby="round-title"><div class="line"><h2 id="round-title">Puzzle scores</h2><select id="round" aria-label="Puzzle number"></select></div><ol id="scores" aria-live="polite"></ol></section>
 <section aria-labelledby="overall-title"><h2 id="overall-title">Overall standings</h2><p id="overall-by">Average points per completed puzzle</p><ol id="overall"></ol></section></div>
 <section class="history" aria-labelledby="history-title"><h2 id="history-title">Puzzle history</h2><div class="scroller"><table><thead id="history-head"></thead><tbody id="history-body"></tbody></table></div></section></div>
-<footer>Scores are refreshed once a day. A puzzle appears only after all three regular players have posted. Players are listed by alias. <a href="https://prpl-group.com/" rel="noreferrer">PRPL mascot</a>.</footer>
+<footer>Scores are refreshed once a day. A puzzle appears after the three regulars post. Additional scores are included when available. Players are listed by alias. <a href="https://prpl-group.com/" rel="noreferrer">PRPL mascot</a>.</footer>
 <noscript><p>Enable JavaScript to view the leaderboard.</p></noscript></main>
 <script>
 "use strict";
-const labels=["Firefly","Glass","Mantis"];
+const required=["Firefly","Glass","Mantis"];
+const labels=[...required,"Lantern"];
+const validScore=n=>Number.isSafeInteger(n)&&n>=0;
 const $=id=>document.getElementById(id);
 const format=n=>new Intl.NumberFormat("en-US",{maximumFractionDigits:1}).format(n);
 function sorted(scores) {
-  return labels.map(name=>({name,value:scores[name]})).sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name));
+  return labels.filter(name=>Number.isFinite(scores[name])).map(name=>({name,value:scores[name]})).sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name));
 }
 function readRounds(data) {
   if(data.version!==1||!Array.isArray(data.rounds)) throw Error("Invalid score data");
   return [...data.rounds].filter(r=>Number.isSafeInteger(r.number)&&r.number>0&&r.scores&&
-    labels.every(k=>Number.isSafeInteger(r.scores[k])&&r.scores[k]>=0)).sort((a,b)=>b.number-a.number);
+    required.every(k=>validScore(r.scores[k]))).sort((a,b)=>b.number-a.number);
 }
 function put(el,tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;el.append(n);return n;}
-function drawRanks(target,rows){
+function drawRanks(target,rows,counts){
   target.replaceChildren();const max=rows[0].value||1;
   rows.forEach((x,i)=>{const rank=i&&x.value===rows[i-1].value?rows.findIndex(y=>y.value===x.value)+1:i+1;
     const li=put(target,"li");put(li,"span","#"+rank,"rank");const player=put(li,"div",x.name);
+    if(counts){const count=counts[x.name];put(player,"small",count+(count===1?" puzzle":" puzzles"),"sample-count");}
     const track=put(player,"div",undefined,"points");track.setAttribute("aria-hidden","true");
     put(track,"span").style.width=(100*x.value/max)+"%";put(li,"span",format(x.value),"score");
   });
@@ -79,7 +84,7 @@ function drawTrends(rounds){
   const svg=$("chart"), slider=$("day");
   const left=54,right=501,top=14,bottom=199;
   const first=recent[0].number,last=recent.at(-1).number;
-  const max=Math.max(1,...recent.flatMap(r=>labels.map(n=>r.scores[n])));
+  const max=Math.max(1,...recent.flatMap(r=>labels.map(n=>r.scores[n]).filter(validScore)));
   const magnitude=10**Math.floor(Math.log10(max/4));
   const step=[1,2,2.5,5,10].map(x=>x*magnitude).find(x=>x>=max/4);
   const height=4*step;
@@ -99,13 +104,13 @@ function drawTrends(rounds){
   const points=recent.map(()=>[]);
   labels.forEach((name,k)=>{
     const group=chartNode(svg,"g",{class:name.toLowerCase(),style:"--delay:"+(k*.16)+"s"});
+    let prev;
     recent.forEach((r,i)=>{
+      if(!validScore(r.scores[name]))return;
       const cx=x(r.number),cy=y(r.scores[name]);
-      if(i){
-        const prev=recent[i-1];
-        chartNode(group,"line",{class:r.number-prev.number===1?"track":"gap",pathLength:1,x1:x(prev.number),y1:y(prev.scores[name]),x2:cx,y2:cy});
-      }
+      if(prev)chartNode(group,"line",{class:r.number-prev.number===1?"track":"gap",pathLength:1,x1:x(prev.number),y1:y(prev.scores[name]),x2:cx,y2:cy});
       const p=chartNode(group,"circle",{class:"point",cx,cy,r:4});points[i].push(p);
+      prev=r;
     });
   });
   function select(i){
@@ -115,7 +120,7 @@ function drawTrends(rounds){
     $("day-label").textContent=formatDay(r.number)+" · #"+r.number;
     guide.setAttribute("x1",x(r.number));guide.setAttribute("x2",x(r.number));
     points.forEach((ps,j)=>ps.forEach(p=>{p.setAttribute("class",j===i?"point active":"point");p.setAttribute("r",j===i?6:4);}));
-    labels.forEach(name=>{$("trend-"+name.toLowerCase()).textContent=format(r.scores[name]);});
+    labels.forEach(name=>{const score=r.scores[name],out=$("trend-"+name.toLowerCase());out.textContent=validScore(score)?format(score):"—";out.setAttribute("aria-label",validScore(score)?name+": "+format(score):name+": no score");});
   }
   recent.forEach((r,i)=>{
     const column=chartNode(svg,"rect",{class:"hit",x:x(r.number)-11,y:top,width:22,height:bottom-top,"aria-hidden":"true"});
@@ -134,14 +139,19 @@ function render(data){
   for(const r of rounds){const option=put(select,"option","#"+r.number);option.value=String(r.number);}
   const draw=()=>drawRanks($("scores"),sorted(index.get(select.value).scores));
   select.addEventListener("change",draw);draw();
-  const averages=Object.fromEntries(labels.map(name=>[name,rounds.reduce((n,r)=>n+r.scores[name],0)/rounds.length]));
-  drawRanks($("overall"),sorted(averages));
-  $("overall-by").textContent="Average points across "+rounds.length+" completed puzzles";
+  const played=Object.fromEntries(labels.map(name=>[name,rounds.map(r=>r.scores[name]).filter(validScore)]));
+  const counts=Object.fromEntries(labels.map(name=>[name,played[name].length]));
+  const averages=Object.fromEntries(labels.filter(name=>counts[name]).map(name=>[name,played[name].reduce((total,score)=>total+score,0)/counts[name]]));
+  drawRanks($("overall"),sorted(averages),counts);
+  $("overall-by").textContent="Average points across puzzles each player scored";
   const head=put($("history-head"),"tr");
   for(const l of ["Puzzle",...labels])put(head,"th",l).scope="col";
   for(const r of rounds){const row=put($("history-body"),"tr");put(row,"th","#"+r.number).scope="row";
-    const best=Math.max(...labels.map(name=>r.scores[name]));
-    for(const name of labels)put(row,"td",format(r.scores[name]),r.scores[name]===best?"winner":undefined);
+    const best=Math.max(...labels.map(name=>r.scores[name]).filter(validScore));
+    for(const name of labels){
+      const score=r.scores[name],cell=put(row,"td",validScore(score)?format(score):"—",score===best?"winner":undefined);
+      if(!validScore(score))cell.setAttribute("aria-label","No score");
+    }
   }
   drawTrends(rounds);
   $("results").hidden=false;
