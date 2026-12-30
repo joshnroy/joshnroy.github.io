@@ -24,7 +24,7 @@ latest_posts:
 
 <b>Contact</b>: [josh.roy@princeton.edu](mailto:josh.roy@princeton.edu)
 
-I will be starting a PhD in Robotics/AI at [Princeton](https://robotics.princeton.edu/) in Fall 2026, advised by [Tom Silver](https://tomsilver.github.io/). My research interests include abstraction, safety, and continual learning for reinforcement learning, world modeling, and planning for embodied agents — including but not limited to robots.
+I am a PhD student at [Princeton](https://robotics.princeton.edu/) working on robotics and AI, advised by [Tom Silver](https://tomsilver.github.io/). My research interests include abstraction, safety, and continual learning for reinforcement learning, world modeling, and planning for embodied agents — including but not limited to robots.
 
 I am currently a founding engineer at a [full-stack AI](https://www.ycombinator.com/rfs#full-stack-ai) startup called [Bridger](https://www.bridgergp.com), working on LLM, agentic, and machine-learning-enabled automation within professional services including Tax and Accounting.
 
